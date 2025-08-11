@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste SignalR</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+</head>
+<body>
+    <h1>Notificações em Tempo Real</h1>
+    <ul id="messagesList"></ul>
+
+    <script>                   // aqui o id
+        const userId = prompt("Digite seu ID de usuário:");
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl(`https://localhost:5001/notificationHub?userId=${userId}`)
+            .build();
+
+        connection.on("ReceiveNotification", (message) => {
+            const li = document.createElement("li");
+            li.textContent = message;
+            document.getElementById("messagesList").appendChild(li);
+        });
+
+        connection.start().catch(err => console.error(err));
+    </script>
+</body>
+</html>
+
